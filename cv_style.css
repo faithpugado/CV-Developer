@@ -1,0 +1,266 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: #dee0e7;
+  margin: 0;
+  padding: 15px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.cv-container {
+  display: grid;
+  grid-template-rows: 1fr 2fr;
+  grid-template-columns: 2fr 2.8fr;
+  gap: 1.25rem;
+
+  width: 794px;   
+  height: 1123px;  
+
+  background: #fff;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  padding: 38px;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  transform-origin: top center;
+}
+
+
+@media screen and (max-width: 860px) {
+  .cv-container {
+    transform: scale(0.82);
+    margin-bottom: calc((0.82 - 1) * 1123px);
+  }
+}
+
+@media screen and (max-width: 700px) {
+  body { padding: 10px; }
+  .cv-container {
+    transform: scale(0.67);
+    margin-bottom: calc((0.67 - 1) * 1123px);
+  }
+}
+
+@media screen and (max-width: 550px) {
+  body { padding: 6px; }
+  .cv-container {
+    transform: scale(0.52);
+    margin-bottom: calc((0.52 - 1) * 1123px);
+  }
+}
+
+@media screen and (max-width: 420px) {
+  body { padding: 4px; }
+  .cv-container {
+    transform: scale(0.40);
+    margin-bottom: calc((0.40 - 1) * 1123px);
+  }
+}
+
+@media screen and (max-width: 340px) {
+  .cv-container {
+    transform: scale(0.32);
+    margin-bottom: calc((0.32 - 1) * 1123px);
+  }
+}
+
+@media print {
+  body {
+    padding: 0;
+    background: none;
+  }
+  .cv-container {
+    transform: none;
+    margin-bottom: 0;
+    width: 21cm;
+    height: 29.7cm;
+    box-shadow: none;
+  }
+}
+
+p {
+  font-size: 10px;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.cv-group {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  gap: 1.8rem;
+}
+
+.cv-group.framed {
+  border: 1.5px solid #706f6f;
+  border-radius: 10px;
+}
+
+.profile-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-pic {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #706f6f;
+  margin: 0 auto 15px;
+  display: block;
+}
+
+.name h1 {
+  font-size: 28px;
+  font-weight: 380;
+  letter-spacing: 1.02px;
+  margin-bottom: 15px;
+  line-height: 1.1;
+}
+
+.job-title {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-align: center;
+  color: #555;
+  margin: 0;
+}
+
+.title-group {
+  width: 100%;
+  margin-bottom: 1.25rem;
+  position: relative;
+  text-align: center;
+}
+
+.title-group h3 {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+  background: #fff;
+  display: inline-block;
+  padding: 0 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.title-group::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  border-bottom: 1px solid #636466;
+  z-index: 1;
+}
+
+.center-line {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 3px;
+  background: #706f6f;
+  z-index: 3;
+  border-radius: 2px;
+}
+
+.center-line.wide { width: 4rem; }
+.center-line:not(.wide) { width: 2rem; }
+
+.contact-group img {
+  width: 15px;
+  height: 15px;
+  margin-right: 7px;
+  flex-shrink: 0;
+}
+
+#phone_img {
+  transform: scaleX(-1);
+}
+
+.icon-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.contact-group p {
+  line-height: 2;
+  margin: 0;
+}
+
+.skills-group p {
+  font-size: 12px;
+  line-height: 2.5;
+  text-align: center;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 35px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: #706f6f;
+  opacity: 0.4;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -24.2px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  background: #706f6f;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.category-date {
+  display: flex;
+  justify-content: space-between;
+}
+
+.details {
+  margin-top: 4px;
+}
+
+.details p {
+  margin-bottom: 10px;
+}
